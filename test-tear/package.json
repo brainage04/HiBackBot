@@ -1,0 +1,14 @@
+{
+  "name": "hibackbot-tear",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:tear": "tear test hibackbot.tear.ts --fixed --runs 150 --seed 5330",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@anomaly/tear": "0.3.1",
+    "@types/bun": "1.4.5",
+    "typescript": "5.9.3"
+  }
+}
