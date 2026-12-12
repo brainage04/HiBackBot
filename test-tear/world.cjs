@@ -25,7 +25,7 @@ class World {
     ] });
     this.world.guild.id = String(9000 + ++sequence);
     this.discord = interactionFactory(this.world, { now: () => this.time });
-    this.handler = createInteractionHandler({ now: () => this.time, confirmTtlMs: TTL, rollbackRetryDelaysMs: [0, 0] });
+    this.handler = createInteractionHandler({ now: () => this.time, rollbackRetryDelaysMs: [0, 0] });
     this.nicks = new Map([['2001', 'Alice'], ['2002', null], ['2003', 'back']]);
     this.backup = new Map();
     this.exists = false;
