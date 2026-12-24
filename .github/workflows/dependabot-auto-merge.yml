@@ -24,7 +24,8 @@ jobs:
       - name: Set auto-merge for lockfile-only minor and patch updates
         if: ${{ !cancelled() }}
         run: |
-          if [[ $(gh pr view "$PR_URL" --json autoMergeRequest --jq '.autoMergeRequest != null') == true ]]; then
+          enabled=$(gh pr view "$PR_URL" --json autoMergeRequest --jq '.autoMergeRequest != null')
+          if [[ "$enabled" == true ]]; then
             gh pr merge --disable-auto "$PR_URL"
           fi
           files=$(gh pr diff "$PR_URL" --name-only)
